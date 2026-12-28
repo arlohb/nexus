@@ -3,9 +3,8 @@ kind: IngressRoute
 metadata:
   name: traefik-dashboard
   namespace: default
-  annotations:
-    kubernetes.io/ingress.class: traefik
 spec:
+  ingressClassName: traefik
   entryPoints:
     - local
   routes:

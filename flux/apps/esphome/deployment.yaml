@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esphome
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: esphome
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: esphome
+    spec:
+      containers:
+        - name: esphome
+          image: ghcr.io/esphome/esphome:2026.12.2
+          resources:
+            requests:
+              cpu: 10m
+              memory: 100Mi
+            limits:
+              # memory: 100Mi
+          ports:
+            - containerPort: 6052
+          volumeMounts:
+            - name: esphome-data
+              mountPath: /config
+      volumes:
+        - name: esphome-data
+          nfs:
+            server: datasphere
+            path: /Root/Volumes/esphome

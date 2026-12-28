@@ -27,6 +27,17 @@ spec:
               # memory: 100Mi
           ports:
             - containerPort: 6052
+          env:
+            - name: ESPHOME_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: esphome-secret
+                  key: user
+            - name: ESPHOME_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esphome-secret
+                  key: password
           volumeMounts:
             - name: esphome-data
               mountPath: /config
